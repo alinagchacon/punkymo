@@ -17,6 +17,9 @@ La infraestructura consta de tres VM interconectadas mediante un **LAN Segment**
 | **Debian (Router - WAF)**               | Gateway, servidor DHCP, FW L3/L4 y FW de Aplicación Web (Capa 7) más Proxy Inverso | Externa (`172.16.220.132`) / Interna (`10.10.10.10/24`) | <p><code>isc-dhcp-server</code>, <code>iptables</code> (<code>DNAT</code> puerto 88)<br><br><code>nginx</code>, <code>ModSecurity v3</code>, <code>OWASP CRS</code></p> |
 | **Alpine Linux (server web con nginx)** | Servidor web interno (Backend)                                                     | `10.10.10.50` (vía DHCP)                                | `nginx` (puerto `88`)                                                                                                                                                   |
 | **Debian Clone (server web con nginx)** | Servidor web interno (Backend)                                                     | `10.10.10.51 (vía DHCP)`                                | `nginx` (puerto `80`)                                                                                                                                                   |
+|                                         |                                                                                    |                                                         |                                                                                                                                                                         |
+
+El esquema de la topología de red se ve más claramente en la siguiente imagen:
 
 <figure><img src="../.gitbook/assets/image (970).png" alt=""><figcaption></figcaption></figure>
 
@@ -261,6 +264,54 @@ sudo nginx -t && sudo systemctl reload nginx
     ```
 
 
+
+### Testear el acceso a la web de Alpine Linux  (IPTables)
+
+Para comprobar que el redireccionamiento de puertos (`DNAT`) en IPTables funciona, debemos lanzar la prueba desde fuera de `VM-Route` , o sea, desde el navegador o la terminal del equipo anfitrión.&#x20;
+
+Las peticiones lanzadas desde dentro del propio `VM-Route` no atraviesan la cadena `PREROUTING` del firewall y no activan la regla del puerto 88.
+
+```shellscript
+ip -4 addr show
+sudo iptables -t nat -L PREROUTING -n -v --line-numbers
+```
+
+Comprobamos que la regla `1` muestra `tcp dpt:88 to:10.10.10.50:80`.
+
+<figure><img src="../.gitbook/assets/image (971).png" alt=""><figcaption></figcaption></figure>
+
+Desde el equipo anfitrión ejecutamos `curl` apuntando al puerto `88` de la IP externa de `VM-Route:`
+
+```shellscript
+curl -i http://172.16.220.132:88/
+```
+
+<figure><img src="../.gitbook/assets/image (972).png" alt="" width="261"><figcaption></figcaption></figure>
+
+### Prueba de contraste de arquitectura&#x20;
+
+Ahora lanzamos una firma de ataque contra el puerto `88` frente al puerto `80`, comprobamos que el puerto `88` va directo a Alpine sin pasar por ModSecurity (`200 OK`), mientras que el puerto `80` pasa por el WAF (`403 Forbidden`):
+
+```shellscript
+curl -I "http://172.16.220.132:88/?id=1'%20OR%20'1'='1"
+curl -I "http://172.16.220.132:80/?id=1'%20OR%20'1'='1"
+```
+
+<figure><img src="../.gitbook/assets/image (973).png" alt="" width="563"><figcaption><p>La petición al puerto <code>88</code> devuelve <code>HTTP/1.1 200 OK</code> mostrando el HTML alojado en Alpine Linux (<code>10.10.10.50</code>).</p></figcaption></figure>
+
+Desde la `VM-Route`  volvemos a listar las tablas `nat` y `filter` y podemos confirmar que los contadores de paquetes subieron tras la nueva petición:
+
+<figure><img src="../.gitbook/assets/image (974).png" alt=""><figcaption></figcaption></figure>
+
+En `Alpine Linux` (`10.10.10.50`)  revisamos las últimas líneas del registro de accesos de Nginx:
+
+```shellscript
+sudo tail -n 5 /var/log/nginx/access.log
+```
+
+<figure><img src="../.gitbook/assets/image (975).png" alt=""><figcaption></figcaption></figure>
+
+_Y verificamos que &#x65;_&#x6C; contador `pkts` de la regla `dpt:88` en `VM-Route` se incrementa y en el `access.log` de Alpine aparece registrada la petición `GET / HTTP/1.1" 200`.
 
 ### Links
 
