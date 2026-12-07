@@ -8,7 +8,7 @@ description: ModSecurity
 
 ModSecurity Project - `https://modsecurity.org/`
 
-**ModSecurity** es un motor de cortafuegos de aplicaciones web (**WAF**, _Web Application Firewall_) de código abierto y multiplataforma, mantenido de forma activa por la comunidad y respaldado por la fundación **OWASP**. Conocido como la _"navaja suiza"_ de los WAF, inspecciona el tráfico HTTP(S) en ambos sentidos (peticiones entrantes y respuestas salientes) para ofrecer visibilidad completa y protección frente a amenazas cibernéticas mediante un potente lenguaje de reglas y API.
+**ModSecurity** es un firewall de aplicaciones web (**WAF**, _Web Application Firewall_) de código abierto y multiplataforma, mantenido de forma activa por la comunidad y respaldado por la fundación **OWASP**. Conocido como la _"navaja suiza"_ de los WAF, inspecciona el tráfico HTTP(S) en ambos sentidos (peticiones entrantes y respuestas salientes) para ofrecer visibilidad completa y protección frente a amenazas cibernéticas mediante un potente lenguaje de reglas y API.
 
 ### Versiones Oficiales&#x20;
 
@@ -24,7 +24,7 @@ El proyecto **ModSecurity** se encuentra bajo la custodia oficial de la **OWASP�
 * **Integración estratégica:** Dado que OWASP ya gestiona el **Core Rule Set (OWASP CRS)** —el conjunto de reglas WAF más extendido del mercado—, integrar el motor de ModSecurity bajo su mismo paraguas permite dirigir su evolución con una visión integral y lograr una cohesión técnica mucho más estrecha entre el motor y sus reglas.
 * **Adopción global:** Es utilizado en millones de dominios por empresas privadas, organismos gubernamentales, proveedores de servicios de Internet (ISP) y fabricantes comerciales de soluciones WAF.
 
-### Escenarios de uso
+### Utilidad
 
 ModSecurity está diseñado para cubrir cuatro grandes casos de uso en entornos de producción:
 
