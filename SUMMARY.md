@@ -176,9 +176,9 @@
 
 ***
 
-* [Seguridad en entorno web](seguridad-en-entorno-web/README.md)
-  * [Seguridad en web](seguridad-en-entorno-web/seguridad-en-web.md)
-  * [ModSecurity](seguridad-en-entorno-web/modsecurity.md)
+* [Seguridad en web](seguridad-en-web/README.md)
+  * [ModSecurity project](seguridad-en-web/modsecurity-project/README.md)
+    * [Implementación ModSecurity](seguridad-en-web/modsecurity-project/implementacion-modsecurity.md)
 
 ## 🐳 Virtualización
 

@@ -1,12 +1,8 @@
 ---
-description: ModSecurity
+description: ModSecurity Project - https://modsecurity.org/
 ---
 
-# Seguridad en entorno web
-
-
-
-ModSecurity Project - `https://modsecurity.org/`
+# ModSecurity project
 
 **ModSecurity** es un firewall de aplicaciones web (**WAF**, _Web Application Firewall_) de código abierto y multiplataforma, mantenido de forma activa por la comunidad y respaldado por la fundación **OWASP**. Conocido como la _"navaja suiza"_ de los WAF, inspecciona el tráfico HTTP(S) en ambos sentidos (peticiones entrantes y respuestas salientes) para ofrecer visibilidad completa y protección frente a amenazas cibernéticas mediante un potente lenguaje de reglas y API.
 

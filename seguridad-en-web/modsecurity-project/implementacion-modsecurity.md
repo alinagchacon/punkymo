@@ -2,7 +2,7 @@
 description: Arquitectura Web Segura
 ---
 
-# ModSecurity OK
+# Implementación ModSecurity
 
 ## Alpine Linux, Debian 13 (Router/DHCP/IPTables) y WAF con ModSecurity
 
@@ -21,7 +21,7 @@ La infraestructura consta de tres VM interconectadas mediante un **LAN Segment**
 
 El esquema de la topología de red se ve más claramente en la siguiente imagen:
 
-<figure><img src="../.gitbook/assets/image (970).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (970).png" alt=""><figcaption></figcaption></figure>
 
 #### Flujo de Tráfico
 
@@ -278,7 +278,7 @@ sudo iptables -t nat -L PREROUTING -n -v --line-numbers
 
 Comprobamos que la regla `1` muestra `tcp dpt:88 to:10.10.10.50:80`.
 
-<figure><img src="../.gitbook/assets/image (971).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (971).png" alt=""><figcaption></figcaption></figure>
 
 Desde el equipo anfitrión ejecutamos `curl` apuntando al puerto `88` de la IP externa de `VM-Route:`
 
@@ -286,7 +286,7 @@ Desde el equipo anfitrión ejecutamos `curl` apuntando al puerto `88` de la IP e
 curl -i http://172.16.220.132:88/
 ```
 
-<figure><img src="../.gitbook/assets/image (972).png" alt="" width="261"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (972).png" alt="" width="261"><figcaption></figcaption></figure>
 
 ### Prueba de contraste de arquitectura&#x20;
 
@@ -297,11 +297,11 @@ curl -I "http://172.16.220.132:88/?id=1'%20OR%20'1'='1"
 curl -I "http://172.16.220.132:80/?id=1'%20OR%20'1'='1"
 ```
 
-<figure><img src="../.gitbook/assets/image (973).png" alt="" width="563"><figcaption><p>La petición al puerto <code>88</code> devuelve <code>HTTP/1.1 200 OK</code> mostrando el HTML alojado en Alpine Linux (<code>10.10.10.50</code>).</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (973).png" alt="" width="563"><figcaption><p>La petición al puerto <code>88</code> devuelve <code>HTTP/1.1 200 OK</code> mostrando el HTML alojado en Alpine Linux (<code>10.10.10.50</code>).</p></figcaption></figure>
 
 Desde la `VM-Route`  volvemos a listar las tablas `nat` y `filter` y podemos confirmar que los contadores de paquetes subieron tras la nueva petición:
 
-<figure><img src="../.gitbook/assets/image (974).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (974).png" alt=""><figcaption></figcaption></figure>
 
 En `Alpine Linux` (`10.10.10.50`)  revisamos las últimas líneas del registro de accesos de Nginx:
 
@@ -309,7 +309,7 @@ En `Alpine Linux` (`10.10.10.50`)  revisamos las últimas líneas del registro d
 sudo tail -n 5 /var/log/nginx/access.log
 ```
 
-<figure><img src="../.gitbook/assets/image (975).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (975).png" alt=""><figcaption></figcaption></figure>
 
 _Y verificamos que &#x65;_&#x6C; contador `pkts` de la regla `dpt:88` en `VM-Route` se incrementa y en el `access.log` de Alpine aparece registrada la petición `GET / HTTP/1.1" 200`.
 
